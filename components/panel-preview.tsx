@@ -969,12 +969,9 @@ function SimpleSection({ section }: { section: Exclude<PanelSection, "overview" 
         </div>
       ) : (
         <div className="mt-7 divide-y divide-ink/10 border border-ink/10 bg-white">
-          {current.rows.map((row, index) => (
+          {current.rows.map((row) => (
             <div key={row} className="flex min-h-20 items-center justify-between gap-4 p-5">
-              <div className="flex items-center gap-4">
-                <span className="font-display text-2xl text-rust">0{index + 1}</span>
-                <span className="font-semibold">{row}</span>
-              </div>
+              <span className="font-semibold">{row}</span>
               <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-ink/35">
                 Başlangıç verisi
               </span>

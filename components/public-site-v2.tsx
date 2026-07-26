@@ -380,23 +380,16 @@ function PageFrame({
 function SectionHeading({
   title,
   intro,
-  number,
   level = "h2",
 }: {
   title: string;
   intro?: string;
-  number?: string;
   level?: "h1" | "h2";
 }) {
   const Heading = level;
   return (
     <Reveal className="grid gap-6 border-b border-ink/15 pb-8 lg:grid-cols-[1fr_.7fr] lg:items-end">
       <div>
-        {number && (
-          <p className="mb-4 font-display text-2xl text-rust" aria-hidden="true">
-            {number}
-          </p>
-        )}
         <Heading className="font-display text-[clamp(3rem,6vw,5.5rem)] font-medium leading-[0.92] tracking-[-0.035em]">
           {title}
         </Heading>
@@ -507,14 +500,13 @@ function ResearchPreview({ locale }: { locale: Locale }) {
   return (
     <section className="section-space">
       <div className="container-editorial">
-        <SectionHeading title={t.researchTitle} intro={t.researchIntro} number="01" />
+        <SectionHeading title={t.researchTitle} intro={t.researchIntro} />
         <div className="mt-8 divide-y divide-ink/15 border-y border-ink/15">
-          {researchAreas.map((area, index) => (
+          {researchAreas.map((area) => (
             <Reveal
               key={area.title.tr}
-              className="group grid gap-4 py-7 sm:grid-cols-[72px_1fr_1fr] sm:items-start"
+              className="group grid gap-4 py-7 sm:grid-cols-[1fr_1fr] sm:items-start"
             >
-              <span className="font-display text-3xl text-rust">0{index + 1}</span>
               <h3 className="font-display text-3xl leading-tight sm:text-4xl">
                 {area.title[locale]}
               </h3>
@@ -599,7 +591,6 @@ function SelectedPublications({ locale }: { locale: Locale }) {
         <SectionHeading
           title={t.selectedPublications}
           intro={t.publicationsIntro}
-          number="02"
         />
         <div className="mt-6 border-t border-ink/15">
           {selected.map((publication) => (
@@ -726,7 +717,7 @@ function BooksPreview({ locale }: { locale: Locale }) {
   return (
     <section className="section-space bg-[#e8e2d7]">
       <div className="container-editorial">
-        <SectionHeading title={t.books} intro={t.booksIntro} number="03" />
+        <SectionHeading title={t.books} intro={t.booksIntro} />
         <FeaturedBook book={featured} locale={locale} />
         <div className="grid gap-8 border-t border-ink/15 pt-10 sm:grid-cols-3">
           {compact.map((book) => (
@@ -766,7 +757,7 @@ function InitiativesPreview({ locale }: { locale: Locale }) {
   return (
     <section className="section-space">
       <div className="container-editorial">
-        <SectionHeading title={t.initiatives} intro={t.initiativesIntro} number="04" />
+        <SectionHeading title={t.initiatives} intro={t.initiativesIntro} />
         <div className="mt-10 grid gap-8 lg:grid-cols-2">
           {projects.map((project, index) => (
             <Reveal
@@ -774,8 +765,7 @@ function InitiativesPreview({ locale }: { locale: Locale }) {
               className="border-t border-ink/20 pt-7"
               delay={index * 0.08}
             >
-              <span className="font-display text-4xl text-rust">0{index + 1}</span>
-              <h3 className="mt-8 font-display text-4xl leading-tight sm:text-5xl">
+              <h3 className="font-display text-4xl leading-tight sm:text-5xl">
                 {project.title[locale]}
               </h3>
               <p className="mt-5 max-w-xl text-sm leading-7 text-ink/60">
@@ -877,7 +867,7 @@ export function AboutPageV2({ locale }: { locale: Locale }) {
         </section>
         <section className="section-space border-t border-ink/15 bg-paper-light/40">
           <div className="container-editorial">
-            <SectionHeading title={t.careerTitle} number="02" />
+            <SectionHeading title={t.careerTitle} />
             <div className="mt-12">
               {career.map((item) => (
                 <Reveal
@@ -930,14 +920,12 @@ export function ResearchPageV2({ locale }: { locale: Locale }) {
             <SectionHeading
               title={t.researchTitle}
               intro={t.researchPageIntro}
-              number="01"
               level="h1"
             />
             <div className="mt-10 grid gap-x-10 gap-y-12 sm:grid-cols-2">
-              {researchAreas.map((area, index) => (
+              {researchAreas.map((area) => (
                 <Reveal key={area.title.tr} className="border-t border-ink/20 pt-6">
-                  <span className="font-display text-3xl text-rust">0{index + 1}</span>
-                  <h3 className="mt-5 font-display text-4xl leading-tight sm:text-5xl">
+                  <h3 className="font-display text-4xl leading-tight sm:text-5xl">
                     {area.title[locale]}
                   </h3>
                   <p className="mt-5 text-sm leading-7 text-ink/60">
@@ -950,7 +938,7 @@ export function ResearchPageV2({ locale }: { locale: Locale }) {
         </section>
         <section className="section-space border-t border-ink/15 bg-paper-light/45">
           <div className="container-editorial">
-            <SectionHeading title={t.allPublications} number="02" />
+            <SectionHeading title={t.allPublications} />
             <div
               className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
               role="tablist"
@@ -1026,7 +1014,7 @@ export function BooksPageV2({ locale }: { locale: Locale }) {
         )}
         <section className="section-space">
           <div className="container-editorial">
-            <SectionHeading title={t.allBooks} number="01" />
+            <SectionHeading title={t.allBooks} />
             <div className="mt-8">
               {remaining.map((book) => {
                 const title = locale === "tr" ? book.title_tr : book.title_en;
@@ -1090,14 +1078,11 @@ export function InitiativesPageV2({ locale }: { locale: Locale }) {
         <h1 className="sr-only">{t.initiativesPageTitle}</h1>
         <section className="pb-20 pt-32 sm:pb-28 sm:pt-40">
           <div className="container-editorial">
-            {projects.map((project, index) => (
+            {projects.map((project) => (
               <article
                 key={project.id}
-                className="grid gap-8 border-b border-ink/15 py-14 lg:grid-cols-[140px_1fr_.65fr] lg:py-20"
+                className="grid gap-8 border-b border-ink/15 py-14 lg:grid-cols-[1fr_.65fr] lg:py-20"
               >
-                <Reveal>
-                  <span className="font-display text-6xl text-rust">0{index + 1}</span>
-                </Reveal>
                 <Reveal delay={0.06}>
                   <h2 className="font-display text-[clamp(3.2rem,6vw,6rem)] leading-[0.9] tracking-[-0.035em]">
                     {project.title[locale]}
@@ -1148,12 +1133,11 @@ export function TeachingPageV2({ locale }: { locale: Locale }) {
               <p className="mt-6 text-base leading-8 text-ink/62">{t.educationText}</p>
             </Reveal>
             <div className="border-t border-ink/15">
-              {courses.map((course, index) => (
+              {courses.map((course) => (
                 <Reveal
                   key={course.id}
-                  className="grid gap-5 border-b border-ink/15 py-8 sm:grid-cols-[72px_1fr]"
+                  className="border-b border-ink/15 py-8"
                 >
-                  <span className="font-display text-3xl text-rust">0{index + 1}</span>
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[0.13em] text-rust">
                       {course.level[locale]} · {course.term[locale]}
