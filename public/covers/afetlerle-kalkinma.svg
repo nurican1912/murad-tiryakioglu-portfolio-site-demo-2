@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Afetlerle Kalkınma için demo kitap kapağı</title>
+  <desc id="desc">Kum rengi zemin üzerinde koyu yeşil ve turuncu geometrik kompozisyon.</desc>
+  <rect width="720" height="1080" fill="#ded5c5"/>
+  <rect x="0" y="0" width="210" height="1080" fill="#435a4c"/>
+  <path d="M210 0H720V470L210 690Z" fill="#bb5b3e"/>
+  <path d="M210 690L720 470V1080H210Z" fill="#f2ede4"/>
+  <text x="264" y="112" fill="#12242a" font-family="Arial,sans-serif" font-size="24" letter-spacing="4">MURAD TİRYAKİOĞLU</text>
+  <text x="264" y="256" fill="#f8f1e7" font-family="Georgia,serif" font-size="76">AFETLERLE</text>
+  <text x="264" y="338" fill="#f8f1e7" font-family="Georgia,serif" font-size="76">KALKINMA</text>
+  <text x="264" y="782" fill="#12242a" font-family="Arial,sans-serif" font-size="24">TECRÜBELER, POLİTİKALAR</text>
+  <text x="264" y="820" fill="#12242a" font-family="Arial,sans-serif" font-size="24">VE BEKLENTİLER</text>
+  <text x="264" y="995" fill="#7c7467" font-family="Arial,sans-serif" font-size="20" letter-spacing="3">EDİTORYAL DEMO KAPAK</text>
+</svg>
