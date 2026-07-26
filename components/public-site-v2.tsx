@@ -441,11 +441,10 @@ function Hero({ locale }: { locale: Locale }) {
       <div className="pointer-events-none absolute -right-44 top-16 size-[34rem] rounded-full border border-rust/15" />
       <div className="container-editorial relative">
         <div className="grid grid-cols-12 gap-x-4 gap-y-8">
-          <div className="col-span-12 flex items-center justify-between border-b border-ink/15 pb-4 lg:col-span-8">
+          <div className="col-span-12 border-b border-ink/15 pb-4 lg:col-span-8">
             <span className="text-xs font-bold uppercase tracking-[0.14em] text-rust">
               {profile.title[locale]}
             </span>
-            <span className="font-display text-xl text-ink/25">2026</span>
           </div>
 
           <motion.div
@@ -547,7 +546,7 @@ function PublicationRow({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
-      className="group grid gap-5 border-b border-ink/15 py-8 sm:grid-cols-[100px_1fr_42px] sm:items-start"
+      className="group relative grid gap-5 border-b border-ink/15 py-8 sm:grid-cols-[100px_1fr_42px] sm:items-start"
     >
       <div>
         <p className="font-display text-4xl text-rust">{publication.year}</p>
@@ -579,7 +578,7 @@ function PublicationRow({
         target="_blank"
         rel="noreferrer"
         aria-label={t.openPublication}
-        className="grid size-11 place-items-center border border-ink/20 transition-all group-hover:border-rust group-hover:bg-rust group-hover:text-white"
+        className="absolute right-0 top-8 grid size-11 place-items-center border border-ink/20 transition-all group-hover:border-rust group-hover:bg-rust group-hover:text-white sm:static"
       >
         <ArrowRight size={17} />
       </a>
@@ -953,7 +952,7 @@ export function ResearchPageV2({ locale }: { locale: Locale }) {
           <div className="container-editorial">
             <SectionHeading title={t.allPublications} number="02" />
             <div
-              className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-2"
+              className="mt-8 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
               role="tablist"
               aria-label={t.allPublications}
             >
@@ -964,7 +963,9 @@ export function ResearchPageV2({ locale }: { locale: Locale }) {
                   role="tab"
                   aria-selected={filter === item}
                   onClick={() => setFilter(item)}
-                  className={`min-h-11 whitespace-nowrap border px-4 text-xs font-bold ${
+                  className={`min-h-11 whitespace-nowrap border px-3 text-xs font-bold sm:px-4 ${
+                    item === "report" ? "col-span-2 sm:col-span-1" : ""
+                  } ${
                     filter === item
                       ? "border-ink bg-ink text-white"
                       : "border-ink/20 text-ink/60 hover:border-ink"
