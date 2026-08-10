@@ -28,7 +28,7 @@ const slugs: Record<Exclude<PublicPage, "home">, LocalizedText> = {
   contact: { tr: "iletisim", en: "contact" },
 };
 
-export const navigationPages: PublicPage[] = [
+export const navigationPages: Exclude<PublicPage, "home">[] = [
   "about",
   "research",
   "books",
@@ -40,6 +40,11 @@ export const navigationPages: PublicPage[] = [
 export function routeFor(locale: Locale, page: PublicPage) {
   if (page === "home") return `/${locale}`;
   return `/${locale}/${slugs[page][locale]}`;
+}
+
+/** Bir sayfanın belirli dildeki adres parçası. */
+export function slugFor(locale: Locale, page: Exclude<PublicPage, "home">) {
+  return slugs[page][locale];
 }
 
 export function resolvePage(locale: Locale, slug: string): PublicPage | null {

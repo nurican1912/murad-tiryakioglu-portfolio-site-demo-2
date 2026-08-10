@@ -23,6 +23,7 @@ export const seedPublications: Publication[] = [
     url: "https://doi.org/10.47613/reflektif.2025.199",
     featured: true,
     verified: true,
+    display_order: 1,
     status: "published",
   },
   {
@@ -41,6 +42,7 @@ export const seedPublications: Publication[] = [
     url: "https://dergipark.org.tr/tr/pub/jyasar/issue/62555/888498",
     featured: true,
     verified: true,
+    display_order: 2,
     status: "published",
   },
   {
@@ -59,6 +61,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.stgm.org.tr/sites/default/files/2022-08/sosyal-satin-alma-rehberi-esitsizliklerin-azaltilmasi-dezavantajli-gruplarin-kamu-satin-almalarina-ve-tedarik-zincirlerine-dahil-olmasi-icin-bir-yol-haritasi.pdf",
     featured: false,
     verified: true,
+    display_order: 3,
     status: "published",
   },
   {
@@ -77,6 +80,7 @@ export const seedPublications: Publication[] = [
     url: "https://turkonfed.org/Files/ContentFile/turkonfedbelirsizligehazirlanmakraporu-5300.pdf",
     featured: false,
     verified: true,
+    display_order: 4,
     status: "published",
   },
   {
@@ -95,6 +99,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.kitapyurdu.com/kitap/devletle-kalkinma-fikret-sensese-armagan/560637.html",
     featured: false,
     verified: true,
+    display_order: 5,
     status: "published",
   },
   {
@@ -115,6 +120,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 6,
     status: "published",
   },
   {
@@ -135,6 +141,7 @@ export const seedPublications: Publication[] = [
     url: "https://doi.org/10.21121/eab.476531",
     featured: true,
     verified: true,
+    display_order: 7,
     status: "published",
   },
   {
@@ -153,6 +160,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 8,
     status: "published",
   },
   {
@@ -171,6 +179,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 9,
     status: "published",
   },
   {
@@ -190,6 +199,7 @@ export const seedPublications: Publication[] = [
     url: "https://dergipark.org.tr/tr/pub/ausbf/issue/31272/340573",
     featured: false,
     verified: true,
+    display_order: 10,
     status: "published",
   },
   {
@@ -208,6 +218,7 @@ export const seedPublications: Publication[] = [
     url: "https://search.trdizin.gov.tr/tr/yayin/detay/251856/girisimci-devlet-yenilikci-finansman-turkiye-icin-bir-politika-arayisi",
     featured: false,
     verified: true,
+    display_order: 11,
     status: "published",
   },
   {
@@ -226,6 +237,7 @@ export const seedPublications: Publication[] = [
     url: "https://dergipark.org.tr/tr/pub/eab/issue/39951/474719",
     featured: false,
     verified: true,
+    display_order: 12,
     status: "published",
   },
   {
@@ -244,6 +256,7 @@ export const seedPublications: Publication[] = [
     url: "https://dergipark.org.tr/tr/pub/sduiibfd/issue/20859/223806",
     featured: false,
     verified: true,
+    display_order: 13,
     status: "published",
   },
   {
@@ -262,6 +275,7 @@ export const seedPublications: Publication[] = [
     url: "https://ideas.repec.org/p/met/stpswp/1601.html",
     featured: false,
     verified: true,
+    display_order: 14,
     status: "published",
   },
   {
@@ -280,6 +294,7 @@ export const seedPublications: Publication[] = [
     url: "https://ideas.repec.org/p/met/stpswp/1602.html",
     featured: false,
     verified: true,
+    display_order: 15,
     status: "published",
   },
   {
@@ -298,6 +313,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.kitapyurdu.com/kitap/afetlerle-kalkinma-tecrubeler-politikalar-ve-beklentiler/394992.html",
     featured: false,
     verified: true,
+    display_order: 16,
     status: "published",
   },
   {
@@ -316,6 +332,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 17,
     status: "published",
   },
   {
@@ -335,6 +352,7 @@ export const seedPublications: Publication[] = [
     url: "https://doi.org/10.1080/13511610.2015.1056723",
     featured: false,
     verified: true,
+    display_order: 18,
     status: "published",
   },
   {
@@ -353,6 +371,7 @@ export const seedPublications: Publication[] = [
     url: "https://doi.org/10.1007/978-3-319-06474-1_18",
     featured: false,
     verified: true,
+    display_order: 19,
     status: "published",
   },
   {
@@ -371,6 +390,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 20,
     status: "published",
   },
   {
@@ -389,6 +409,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 21,
     status: "published",
   },
   {
@@ -407,6 +428,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 22,
     status: "published",
   },
   {
@@ -425,6 +447,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.setav.org/turkiyede-teknoloji-transferi-politikalari",
     featured: false,
     verified: true,
+    display_order: 23,
     status: "published",
   },
   {
@@ -443,6 +466,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.unops.org/news-and-stories/publications/annual-statistical-report-2013",
     featured: false,
     verified: true,
+    display_order: 24,
     status: "published",
   },
   {
@@ -461,6 +485,7 @@ export const seedPublications: Publication[] = [
     url: akuPublicationList,
     featured: false,
     verified: true,
+    display_order: 25,
     status: "published",
   },
   {
@@ -479,6 +504,7 @@ export const seedPublications: Publication[] = [
     url: "https://ideas.repec.org/a/ris/buecrj/0102.html",
     featured: false,
     verified: true,
+    display_order: 26,
     status: "published",
   },
   {
@@ -497,6 +523,7 @@ export const seedPublications: Publication[] = [
     url: "https://link.springer.com/book/10.1007/978-1-4614-1442-1",
     featured: false,
     verified: true,
+    display_order: 27,
     status: "published",
   },
   {
@@ -515,6 +542,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.igi-global.com/book/regional-development-concepts-methodologies-tools/60788",
     featured: false,
     verified: true,
+    display_order: 28,
     status: "published",
   },
   {
@@ -533,6 +561,7 @@ export const seedPublications: Publication[] = [
     url: "https://dergipark.org.tr/tr/pub/ausbf/article/42542",
     featured: false,
     verified: true,
+    display_order: 29,
     status: "published",
   },
   {
@@ -551,6 +580,7 @@ export const seedPublications: Publication[] = [
     url: "https://dergipark.org.tr/tr/pub/beyder/issue/3477/47308",
     featured: false,
     verified: true,
+    display_order: 30,
     status: "published",
   },
   {
@@ -569,6 +599,7 @@ export const seedPublications: Publication[] = [
     url: "https://ideas.repec.org/a/ege/journl/v8y2008i1p319-337.html",
     featured: false,
     verified: true,
+    display_order: 31,
     status: "published",
   },
   {
@@ -587,6 +618,7 @@ export const seedPublications: Publication[] = [
     url: "https://www.researchgate.net/publication/228550166_Emegin_Bilgi_ile_Donusumu",
     featured: false,
     verified: true,
+    display_order: 32,
     status: "published",
   },
 ];

@@ -8,3 +8,12 @@ outputs/
 .DS_Store
 .env*
 !.env.example
+
+# Aşama doğrulaması için alınan HTML anlık görüntüleri (yeniden üretilebilir)
+.baseline/*/
+
+# Panelden yuklenen gorseller (yerel gelistirme)
+public/uploads/
+
+# Dosya tabanli icerik deposu (yerel gelistirme)
+content/

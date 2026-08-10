@@ -53,6 +53,7 @@ export interface Publication {
   url: string;
   featured: boolean;
   verified?: boolean;
+  display_order: number;
   status: ContentStatus;
 }
 
@@ -64,6 +65,8 @@ export interface Project {
   role: LocalizedText;
   status: LocalizedText;
   url: string;
+  display_order: number;
+  visibility: ContentStatus;
 }
 
 export interface Course {
@@ -73,4 +76,29 @@ export interface Course {
   term: LocalizedText;
   description: LocalizedText;
   materialUrl: string;
+  display_order: number;
+  visibility: ContentStatus;
+}
+
+/**
+ * Araştırma alanı. Kimlik alanı, panelden başlık düzenlendiğinde kaydın
+ * "silinip yeniden eklenmiş" sayılmasını engeller.
+ */
+export interface ResearchArea {
+  id: string;
+  title: LocalizedText;
+  description: LocalizedText;
+  display_order: number;
+  visibility: ContentStatus;
+}
+
+/** Akademik kariyer kaydı. */
+export interface CareerItem {
+  id: string;
+  period: string;
+  institution: LocalizedText;
+  role: LocalizedText;
+  description: LocalizedText;
+  display_order: number;
+  visibility: ContentStatus;
 }
