@@ -39,7 +39,7 @@ if not exist "%~dp0node_modules" (
 )
 
 echo.
-echo Plan 2 demo baslatiliyor: http://localhost:3001/tr
+echo Site baslatiliyor: http://localhost:3001/tr
 echo Durdurmak icin Ctrl+C tuslarina basin.
 echo.
 "%PROJECT_NODE%" "%~dp0node_modules\next\dist\bin\next" dev --port 3001

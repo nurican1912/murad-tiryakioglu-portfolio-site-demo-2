@@ -9,6 +9,7 @@ import {
   StructuredDataV2,
   TeachingPageV2,
 } from "@/components/public-site-v2";
+import { profile } from "@/data/profile";
 import { pageLabels, resolvePage } from "@/data/site-v2";
 import type { Locale } from "@/data/types";
 
@@ -25,12 +26,17 @@ export async function generateMetadata({
   if (!isLocale(locale)) return {};
   const page = resolvePage(locale, booksSlug);
   if (!page) return {};
+  const title = pageLabels[page][locale];
+  const description = `Murad Tiryakioğlu — ${title}.`;
   return {
-    title: pageLabels[page][locale],
-    description:
-      locale === "tr"
-        ? `Murad Tiryakioğlu — ${pageLabels[page].tr}.`
-        : `Murad Tiryakioğlu — ${pageLabels[page].en}.`,
+    title,
+    description,
+    openGraph: {
+      title: `${profile.name} — ${title}`,
+      description,
+      locale: locale === "tr" ? "tr_TR" : "en_US",
+      type: "profile",
+    },
   };
 }
 

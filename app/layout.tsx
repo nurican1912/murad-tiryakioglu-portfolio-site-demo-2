@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
-import { DemoDataProvider } from "@/components/demo-data-provider";
 import { LanguageAttribute } from "@/components/language-attribute";
 import "./globals.css";
 
@@ -24,7 +23,8 @@ export const metadata: Metadata = {
     "Doç. Dr. Murad Tiryakioğlu’nun yerli üretim, teknoloji, afet ve göç ekonomisi üzerine iki dilli akademik portfolyosu.",
   openGraph: {
     title: "Doç. Dr. Murad Tiryakioğlu",
-    description: "Bilingual multi-page academic portfolio preview — Plan 2",
+    description:
+      "Murad Tiryakioğlu’nun iki dilli akademik portfolyosu.",
     type: "website",
   },
 };
@@ -34,7 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="tr" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>
         <LanguageAttribute />
-        <DemoDataProvider>{children}</DemoDataProvider>
+        {children}
       </body>
     </html>
   );

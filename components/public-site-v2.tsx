@@ -22,7 +22,8 @@ import {
 } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-import { useDemoData } from "@/components/demo-data-provider";
+import { seedBooks as books } from "@/data/books";
+import { seedPublications as publications } from "@/data/publications";
 import { career, courses, profile, projects, researchAreas } from "@/data/profile";
 import {
   academicRoleLabels,
@@ -97,11 +98,8 @@ const copy = {
     message: "Mesaj",
     send: "Mesajı gönder",
     formSuccess:
-      "Teşekkürler. Bu form demo amaçlıdır; mesaj gönderilmedi. İletişim için e-posta bağlantısını kullanabilirsiniz.",
-    adminManage: "Siteyi Yönet",
-    adminNewBook: "Yeni Kitap",
-    adminExit: "Çıkış",
-    portfolioPreview: "Akademik portfolyo · Plan 2",
+      "Teşekkürler. Bu form üzerinden mesaj iletilmemektedir; lütfen e-posta bağlantısını kullanın.",
+    portfolioLabel: "Akademik Portfolyo",
   },
   en: {
     menu: "Menu",
@@ -165,11 +163,8 @@ const copy = {
     message: "Message",
     send: "Send message",
     formSuccess:
-      "Thank you. This is a demonstration form and no message was sent. Please use the email link to get in touch.",
-    adminManage: "Manage Site",
-    adminNewBook: "New Book",
-    adminExit: "Exit",
-    portfolioPreview: "Academic portfolio · Plan 2",
+      "Thank you. This form does not send messages; please use the email link to get in touch.",
+    portfolioLabel: "Academic Portfolio",
   },
 } as const;
 
@@ -307,37 +302,6 @@ function Header({ locale, page }: { locale: Locale; page: PublicPage }) {
   );
 }
 
-function AdminBar({ locale }: { locale: Locale }) {
-  const { adminView, setAdminView } = useDemoData();
-  if (!adminView) return null;
-  const t = copy[locale];
-  return (
-    <motion.aside
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-2xl items-center justify-end gap-1 bg-ink p-2 text-white shadow-2xl sm:bottom-auto sm:top-2"
-      aria-label="Demo administrator"
-    >
-      <Link href="/panel-preview" className="px-3 py-2 text-xs font-bold hover:bg-white/10">
-        {t.adminManage}
-      </Link>
-      <Link
-        href="/panel-preview?new=book"
-        className="bg-rust px-3 py-2 text-xs font-bold"
-      >
-        {t.adminNewBook}
-      </Link>
-      <button
-        type="button"
-        onClick={() => setAdminView(false)}
-        className="px-3 py-2 text-xs font-bold hover:bg-white/10"
-      >
-        {t.adminExit}
-      </button>
-    </motion.aside>
-  );
-}
-
 function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="border-t border-ink/15 py-10">
@@ -345,12 +309,11 @@ function Footer({ locale }: { locale: Locale }) {
         <div>
           <p className="font-display text-3xl">Murad Tiryakioğlu</p>
           <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.15em] text-ink/45">
-            {copy[locale].portfolioPreview}
+            {copy[locale].portfolioLabel}
           </p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-semibold text-ink/55">
           <Link href={routeFor(locale, "home")}>{pageLabels.home[locale]}</Link>
-          <Link href="/panel-preview">Panel preview</Link>
           <span>© 2026</span>
         </div>
       </div>
@@ -369,7 +332,6 @@ function PageFrame({
 }) {
   return (
     <div className="min-h-screen overflow-x-hidden bg-paper text-ink">
-      <AdminBar locale={locale} />
       <Header locale={locale} page={page} />
       {children}
       <Footer locale={locale} />
@@ -495,7 +457,7 @@ function Hero({ locale }: { locale: Locale }) {
   );
 }
 
-function ResearchPreview({ locale }: { locale: Locale }) {
+function ResearchSection({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <section className="section-space">
@@ -579,7 +541,6 @@ function PublicationRow({
 }
 
 function SelectedPublications({ locale }: { locale: Locale }) {
-  const { publications } = useDemoData();
   const t = copy[locale];
   const selected = publications
     .filter((item) => item.status === "published")
@@ -704,8 +665,7 @@ function FeaturedBook({
   );
 }
 
-function BooksPreview({ locale }: { locale: Locale }) {
-  const { books } = useDemoData();
+function BooksSection({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const published = books
     .filter((book) => book.status === "published")
@@ -752,7 +712,7 @@ function BooksPreview({ locale }: { locale: Locale }) {
   );
 }
 
-function InitiativesPreview({ locale }: { locale: Locale }) {
+function InitiativesSection({ locale }: { locale: Locale }) {
   const t = copy[locale];
   return (
     <section className="section-space">
@@ -816,10 +776,10 @@ export function HomePageV2({ locale }: { locale: Locale }) {
     <PageFrame locale={locale} page="home">
       <main>
         <Hero locale={locale} />
-        <ResearchPreview locale={locale} />
+        <ResearchSection locale={locale} />
         <SelectedPublications locale={locale} />
-        <BooksPreview locale={locale} />
-        <InitiativesPreview locale={locale} />
+        <BooksSection locale={locale} />
+        <InitiativesSection locale={locale} />
         <HomeContact locale={locale} />
       </main>
     </PageFrame>
@@ -893,7 +853,6 @@ export function AboutPageV2({ locale }: { locale: Locale }) {
 }
 
 export function ResearchPageV2({ locale }: { locale: Locale }) {
-  const { publications } = useDemoData();
   const [filter, setFilter] = useState<"all" | PublicationType>("all");
   const t = copy[locale];
   const filtered = useMemo(
@@ -902,7 +861,7 @@ export function ResearchPageV2({ locale }: { locale: Locale }) {
         .filter((publication) => publication.status === "published")
         .filter((publication) => filter === "all" || publication.type === filter)
         .sort((a, b) => b.year - a.year),
-    [filter, publications],
+    [filter],
   );
   const filters: Array<"all" | PublicationType> = [
     "all",
@@ -993,7 +952,6 @@ export function ResearchPageV2({ locale }: { locale: Locale }) {
 }
 
 export function BooksPageV2({ locale }: { locale: Locale }) {
-  const { books } = useDemoData();
   const t = copy[locale];
   const published = books
     .filter((book) => book.status === "published")
@@ -1300,7 +1258,6 @@ function ContactField({
 }
 
 export function StructuredDataV2({ locale }: { locale: Locale }) {
-  const { books } = useDemoData();
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
